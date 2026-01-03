@@ -13,7 +13,8 @@ import underlineDark from "../../src/assets/HeroHeader/underline_dark.png";
 import underlineLight from "../../src/assets/HeroHeader/underline_light.png";
 
 import robo from "../../src/assets/Login/robo.png";
-import emailIcon from "../../src/assets/Login/mail.png";
+// import emailIcon from "../../src/assets/login/mail.png";
+import emailIcon from "../../src/assets/Login/mail.png"
 import eyeIcon from "../../src/assets/Login/eye.png";
 
 import { login, sendVerifyOtp } from "../Api/authApi";

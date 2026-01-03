@@ -1157,6 +1157,11 @@ font-family: Borned,sans-serif;
     min-height: 40vh;
   }
 
+.icon-btn img {
+    width: 16px;
+    height: auto;
+}
+
   .robot-img {
     position: absolute;
     left: -18px;            
@@ -1171,3 +1176,16 @@ font-family: Borned,sans-serif;
 
 
 
+.social-icon {
+  font-size: 32px;
+  color: #fff;
+}
+
+.hero-wrap.light .social-icon {
+  color: #111;
+}
+
+.icon-btn:hover .social-icon {
+  transform: scale(1.15);
+  transition: 0.3s ease;
+}

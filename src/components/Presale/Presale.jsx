@@ -3,7 +3,7 @@ import "../../css/HeroHeader.css";
 import "./Presale.css"
 import { ThemeContext } from "../../Context/ThemeContext";
 
-
+import { FaTelegramPlane, FaFacebookF } from "react-icons/fa";
 
 import logoDark from "../../assets/HeroHeader/logo_dark.png";
 import logoLight from "../../assets/HeroHeader/logo_light.png";
@@ -318,7 +318,18 @@ const Presale = () => {
           <div className="vertical-brand">A E R U X</div>
 
           <div className="floating-set" role="navigation" aria-label="social links">
-            <a
+           
+              <a
+             href="https://t.me/Aeruxcommunity"
+             target="_blank"
+             rel="noreferrer"
+             className="icon-btn"
+             aria-label="Telegram"
+           >
+             <FaTelegramPlane className="social-icon" />
+           </a>
+           
+            {/* <a
               href="https://t.me/Aeruxcommunity"
               target="_blank"
               rel="noreferrer"
@@ -326,10 +337,10 @@ const Presale = () => {
               aria-label="Twitter"
             >
               <img src={theme === "dark" ? twitterIcon : twitterLight} alt="twitter" />
-            </a>
+            </a> */}
 
             <a
-              href="https://discord.com"
+              href="https://www.youtube.com/@AeruxURX"
               target="_blank"
               rel="noreferrer"
               className="icon-btn"
@@ -347,6 +358,18 @@ const Presale = () => {
             >
               <img src={theme === "dark" ? instaIcon : instaLight} alt="instagram" />
             </a>
+
+                  <a
+                  href="https://www.facebook.com/people/Aerux-Token/pfbid024K2UmVYCi8RS6Rt4HUVtrNGkz7bjA3LVaWuiUhkGESzvfFwFPznpHUAaYC4yicAhl/?sk=about"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="icon-btn"
+                  aria-label="Facebook"
+                >
+                  <FaFacebookF className="social-icon" />
+                </a>
+
+
           </div>
 
       </div>

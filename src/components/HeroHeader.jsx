@@ -26,6 +26,9 @@ import underlineDark from "../assets/HeroHeader/underline_dark.png";
 import underlineLight from "../assets/HeroHeader/underline_light.png";
 import { useTranslation } from "react-i18next";
 import { href } from "react-router-dom";
+// import { FaTelegramPlane } from "react-icons/fa";
+import { FaTelegramPlane, FaFacebookF } from "react-icons/fa";
+
 
 
 
@@ -243,6 +246,20 @@ const { t } = useTranslation("menu");
           <div className="vertical-brand">A E R U X</div>
 
           <div className="floating-set" role="navigation" aria-label="social links">
+           
+           <a
+  href="https://t.me/Aeruxcommunity"
+  target="_blank"
+  rel="noreferrer"
+  className="icon-btn"
+  aria-label="Telegram"
+>
+  <FaTelegramPlane className="social-icon" />
+</a>
+
+           
+           
+{/*            
             <a
               href="https://t.me/Aeruxcommunity"
               target="_blank"
@@ -251,7 +268,7 @@ const { t } = useTranslation("menu");
               aria-label="Twitter"
             >
               <img src={theme === "dark" ? twitterIcon : twitterLight} alt="twitter" />
-            </a>
+            </a> */}
 
             <a
               href="https://www.youtube.com/@AeruxURX"
@@ -273,7 +290,7 @@ const { t } = useTranslation("menu");
               <img src={theme === "dark" ? instaIcon : instaLight} alt="instagram" />
             </a>
 
- <a
+ {/* <a
               href="https://www.facebook.com/people/Aerux-Token/pfbid024K2UmVYCi8RS6Rt4HUVtrNGkz7bjA3LVaWuiUhkGESzvfFwFPznpHUAaYC4yicAhl/?sk=about"
               target="_blank"
               rel="noreferrer"
@@ -281,7 +298,18 @@ const { t } = useTranslation("menu");
               aria-label="Instagram"
             >
               <img src={theme === "dark" ? fbIcon : fbLight} alt="instagram" />
-            </a>
+            </a> */}
+
+
+              <a
+    href="https://www.facebook.com/people/Aerux-Token/pfbid024K2UmVYCi8RS6Rt4HUVtrNGkz7bjA3LVaWuiUhkGESzvfFwFPznpHUAaYC4yicAhl/?sk=about"
+    target="_blank"
+    rel="noreferrer"
+    className="icon-btn"
+    aria-label="Facebook"
+  >
+    <FaFacebookF className="social-icon" />
+  </a>
 
 
           </div>

@@ -24,15 +24,15 @@ export default function Footer() {
           </p>
 
           <div className="footer-social">
-            <a href="https://t.me/Aeruxcommunity">
+            {/* <a href="https://t.me/Aeruxcommunity">
             <img src={xIcon} alt="x" />
-            </a>
+            </a> */}
             <a href="https://www.instagram.com/aerux_token/">
             <img src={instaIcon} alt="instagram" />
             </a>
-            {/* <a href="https://t.me/aerux_token">
+            <a href="https://t.me/Aeruxcommunity">
             <img src={telegramIcon} alt="telegram" />
-          </a> */}
+          </a>
           <a href="https://www.youtube.com/@AeruxURX">
             <img src={YTIcon} alt="youtube" />
           </a>
