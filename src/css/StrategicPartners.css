@@ -1,0 +1,165 @@
+/* ===========================
+   MAIN SECTION THEMES
+=========================== */
+.partners-section {
+  width: 100%;
+  padding: 40px 0px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+/* DARK THEME */
+.partners-section.dark {
+  background: #000;
+  --heading: #ffffff;
+  --card-inner: linear-gradient(90deg, #000000 0%, #373737 100%);
+  --border-gradient: linear-gradient(124.93deg, #05B4C8 12.67%, #00376B 87.18%);
+}
+
+/* LIGHT THEME */
+.partners-section.light {
+  background: #ffffff;
+  --heading: #000000;
+  --card-inner: linear-gradient(90deg, #ffffff 0%, #d9d9d9 100%);
+  --border-gradient: linear-gradient(124.93deg, #00A6C4 12.67%, #004E7A 87.18%);
+}
+
+/* ===========================
+   HEADING
+=========================== */
+.partners-heading {
+  font-family: 'Borned', sans-serif;
+  font-weight: 400;
+  font-size: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--heading);
+  margin-bottom: 50px;
+}
+
+.partners-heading span {
+  background: var(--border-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===========================
+   GRID
+=========================== */
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  width: 90%;
+  margin: auto;
+  max-width: 1200px;
+}
+
+/* ===========================
+   PARTNER BOX
+=========================== */
+.partner-box {
+  position: relative;
+  padding: 10px 40px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  clip-path: polygon(0 0, 96% 0, 100% 27%, 100% 100%, 5% 100%, 0 78%);
+  -webkit-clip-path: polygon(0 0, 96% 0, 100% 27%, 100% 100%, 5% 100%, 0 78%);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.partner-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--border-gradient);
+  z-index: -2;
+  clip-path: inherit;
+}
+
+.partner-box::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: var(--card-inner);
+  z-index: -1;
+  clip-path: inherit;
+}
+
+/* Logo */
+.partner-img {
+  width: 70%;
+  max-height: 55px;
+  object-fit: contain;
+}
+
+.partner-box:hover {
+  transform: translateY(-5px);
+  filter: brightness(1.1);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+/* TABLETS */
+@media (max-width: 992px) {
+  .partners-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+  }
+
+  .partner-box {
+    height: 70px;
+    padding: 10px 30px;
+  }
+
+  .partner-img {
+    width: 75%;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .partners-heading {
+    font-size: 1.5rem;
+    flex-direction: column;
+    margin-bottom: 35px;
+  }
+
+  .partners-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    width: 90%;
+  }
+
+  .partner-box {
+    min-height: 50px;
+    padding: 5px 10px;
+  }
+
+  .partner-img {
+    width: 70%;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 400px) {
+  .partner-box {
+    height: 40px;
+    padding: 5px 10px;
+  }
+
+  .partner-img {
+    width: 65%;
+  }
+      .partners-heading {
+        font-size: 1.3rem;
+        flex-direction: row;
+        margin-bottom: 35px
+      }
+}

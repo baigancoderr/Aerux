@@ -1,0 +1,121 @@
+/* ===========================
+   UPCOMING SECTION
+=========================== */
+.upcoming-section {
+  padding: 60px 40px;
+  transition: 0.25s ease;
+}
+
+/* DARK THEME */
+.upcoming-section.dark {
+  background: #000;
+  --title: #fff;
+  --textt: rgba(255, 255, 255, 0.75);
+  --card-bg: rgba(255, 255, 255, 0.06);
+}
+
+/* LIGHT THEME */
+.upcoming-section.light {
+  background: #fff;
+  --title: #000;
+  --textt: rgba(0, 0, 0, 0.75);
+  --card-bg: rgba(0, 0, 0, 0.05);
+}
+
+.upcoming-container {
+  max-width: 1400px;
+  margin: auto;
+  text-align: center;
+}
+
+.upcoming-title {
+  font-family: Borned;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--title);
+  margin-bottom: 50px;
+}
+
+.upcoming-title .urx {
+  background: linear-gradient(124.93deg, #05B4C8 12.67%, #00376B 87.18%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===========================
+   CARDS WRAPPER
+=========================== */
+.upcoming-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+/* ===========================
+   CARD
+=========================== */
+.up-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  overflow: hidden;              /* 🔥 important */
+  backdrop-filter: blur(8px);
+  transition: 0.35s ease;
+}
+
+.up-card:hover {
+  transform: translateY(-10px);
+}
+
+/* IMAGE FULL COVER */
+.up-card img {
+  width: 100%;
+  max-height: 300px;        
+  object-fit: cover; /* ⬅ no crop */
+  background: #000;    /* optional for empty space */
+}
+
+
+
+/* CONTENT */
+.up-card h3 {
+  font-family: Borned;
+  font-size: 1.2rem;
+  color: var(--title);
+  margin: 18px 20px 10px;
+}
+
+.up-card p {
+  font-family: Science Gothic;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--textt);
+  margin: 0 15px 15px;
+  font-weight: 300;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 1024px) {
+  .upcoming-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .upcoming-section {
+    padding: 50px 15px;
+  }
+
+  .upcoming-title {
+    font-size: 1.3rem;
+  }
+
+  .upcoming-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .up-card img {
+    height: 200px;
+  }
+}

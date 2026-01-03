@@ -1,0 +1,183 @@
+/* ===========================
+   MAIN SECTION
+=========================== */
+.about-section {
+  max-width: 100%;
+  padding: 30px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.25s ease;
+}
+
+.about-section.dark {
+  background: #000;
+  --title: #fff;
+  --textt: rgba(255, 255, 255, 0.75);
+  --divider-gradient: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    #14accb 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.about-section.light {
+  background: #fff;
+  --title: #000;
+  --textt: rgba(0, 0, 0, 0.75);
+  --divider-gradient: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    #14accb 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* ===========================
+   LEFT IMAGE AREA
+=========================== */
+.about-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.about-img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Glow Effect */
+.glowBall {
+  position: absolute;
+  max-width: 360px;
+  height: 360px;
+  background: radial-gradient(
+    rgba(0, 200, 255, 0.45),
+    rgba(0, 80, 200, 0.15),
+    transparent
+  );
+  filter: blur(90px);
+  top: -40px;
+  left: 0;
+  z-index: 0;
+}
+
+/* CENTER DIVIDER */
+.ab-divider {
+  width: 3px;
+  height: 320px;
+  background: var(--divider-gradient);
+  opacity: 1;
+}
+
+/* ===========================
+   RIGHT CONTENT
+=========================== */
+.about-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-title {
+  font-family: Borned;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 130%;
+  color: var(--title);
+}
+
+.about-title .urx {
+  background: linear-gradient(124.93deg, #05B4C8 12.67%, #00376B 87.18%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-desc {
+  font-family: Science Gothic;
+  font-size: 18px;
+  color: var(--textt);
+  line-height: 170%;
+  margin-top: 12px;
+  max-width: 600px;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .about-section {
+    padding: 40px 15px;
+  }
+
+  .about-container {
+    flex-direction: column-reverse;
+    text-align: justify;
+  }
+
+  .ab-divider {
+    display: none;
+  }
+
+  .about-img {
+    max-width: 400px;
+  }
+
+  .about-title {
+    font-size: 32px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .about-section {
+    padding: 40px 15px;
+  }
+   .about-desc {
+    font-family: Science Gothic;
+    font-size: 18px;
+    color:  var(--textt);
+    line-height: 151%;
+    margin-top: 15px;
+    max-width: 600px;
+    font-weight: 300;
+    padding: 0 5px;
+  }
+
+  .about-img {
+    max-width: 280px;
+  }
+
+  .about-title {
+    font-size: 1.3rem;
+  }
+
+  .about-desc {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 320px) {
+
+  .about-img {
+    max-width: 160px;
+  }
+}

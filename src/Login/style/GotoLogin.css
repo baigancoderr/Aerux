@@ -1,0 +1,75 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ 
+}
+
+.gl-wrapper {
+  /* min-height: 100vh; */
+  width: 100%;
+  /* background: radial-gradient(circle at top, #0dcaf0, #000); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gl-content {
+  text-align: center;
+}
+
+/* BUTTON */
+.gl-login-btn {
+  background: #ffffff;
+  color: #00c853;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 40px;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.35);
+}
+
+/* LINKS */
+.gl-links {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.gl-links span {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* COPYRIGHT */
+.gl-copy {
+  font-size: 13px;
+  color: #cccccc;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 480px) {
+  .gl-login-btn {
+    width: 100%;
+  }
+
+  .gl-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+
+ .card-wrapper-main{
+    margin-top: 100px;
+  }
+.heading-card-main{
+  padding: 5px;
+}

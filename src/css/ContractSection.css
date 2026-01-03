@@ -1,0 +1,209 @@
+/* MAIN WRAPPER */
+.contract-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 180px;
+}
+
+/* FLOATING IMAGE — desktop only */
+.floating-img {
+  position: absolute;
+  top: -120px;
+  left: 18%;
+  transform: translateX(-50%);
+  z-index: 50;
+}
+
+.floating-img img {
+  width: 350px;
+  height: auto;
+}
+
+/* ============================================================
+   OUTER CLIP-PATH GRADIENT BORDER
+   ============================================================ */
+.contract-border {
+  position: relative;
+  width: 98%;
+  margin: 12px auto 60px;
+  clip-path: polygon(
+    5% 0, 100% 0,
+    100% 80%, 95% 100%,
+    0 100%, 0 20%
+  );
+}
+
+/* Gradient Border */
+.contract-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #00E5FF, #00376B);
+  clip-path: inherit;
+  z-index: -2;
+}
+
+/* Inner black fill – creates the border thickness */
+.contract-border::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: #000;
+  clip-path: inherit;
+  z-index: -1;
+}
+
+/* INNER AREA */
+.contract-inner {
+  position: relative;
+  padding: 10px 20px 10px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+}
+
+.spaccc {
+  width: 50%;
+}
+
+/* TEXT CONTENT */
+.contract-text {
+  text-align: center;
+  width: 100%;
+}
+
+.contract-heading {
+  font-family: borned, sans-serif;
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 26px;
+  margin-top: 10px;
+  font-weight: 300;
+}
+
+.contract-heading span {
+  background: linear-gradient(124deg, #05B4C8, #00376B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ADDRESS BOX */
+.addr-border {
+  width: 100%;
+  max-width: 650px;
+  margin: 10px auto;
+  padding: 2px;
+  background: linear-gradient(120deg, #05B4C8, #00376B);
+  clip-path: polygon(
+    0 0, 95% 0,
+    100% 35%, 100% 100%,
+    5% 100%, 0 65%
+  );
+}
+
+.addr-fill {
+  background: black;
+  padding: 12px 42px;
+  color: #eee;
+  font-size: 1.2rem;
+  clip-path: inherit;
+  font-family: DM Sans, sans-serif;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* BUTTON */
+.copy-btn {
+  margin-top: 25px;
+  padding: 12px 40px;
+  font-size: 1rem;
+  background: linear-gradient(110deg, #00E5FF, #00376B);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.gradr {
+  background: linear-gradient(124.93deg, #00E5FF 8.51%, #00376B 87.18%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: Orbitron;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+/* NEW MOBILE IMAGE — hidden on desktop */
+.mobile-img {
+  display: none;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.mobile-img img {
+  width: 200px;
+  height: auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+
+  .contract-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .spaccc {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  /* REMOVE BORDER ON MOBILE */
+  .contract-border {
+    clip-path: none !important;
+    background: none !important;
+  }
+
+  .contract-border::before,
+  .contract-border::after {
+    display: none !important;
+  }
+
+  /* FLOATING IMAGE HIDDEN ON MOBILE */
+  .floating-img {
+    display: none;
+  }
+
+  /* SHOW MOBILE IMAGE */
+  .mobile-img {
+    display: block;
+  }
+
+  .contract-wrapper {
+    margin-top: 1px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .addr-fill {
+    background: black;
+    padding: 10px 1px;
+    color: #eee;
+    font-size: 0.7rem;
+  }
+
+  
+.contract-inner {
+    position: relative;
+    padding: 6px 2px 10px;
+}
+
+.contract-heading {
+    font-family: borned, sans-serif;
+    font-size: 1.4rem;
+}
+}

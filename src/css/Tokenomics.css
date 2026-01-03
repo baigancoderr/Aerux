@@ -1,0 +1,236 @@
+.tokenomics-section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.token-heading {
+  font-family: Borned;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 150%;
+  margin-bottom: 40px;
+  color: var(--text);
+}
+
+.token-heading span {
+  background: linear-gradient(124deg, #05b4c8, #00376b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.token-img-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+  margin-top: 50px;
+}
+
+.tokenomics-img {
+  width: 100%;
+  max-width: 1185px;
+  height: auto;
+}
+
+
+/* 
+.token-visual-grid {
+  display: grid;
+  gap: 20px 28px;
+  justify-content: center;   
+  align-items: center;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, max-content);
+}
+
+.token-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.token-label,
+.token-value {
+  width: 152px;
+  max-width: 152px;
+  min-width: 152px;
+  padding: 12px 0;
+  text-align: center;
+  font-family: Science Gothic;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #0ac0d8;
+  background: rgba(10, 170, 200, 0.18);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+
+
+.connector {
+  width: 55px;
+  height: 2px;
+  background: linear-gradient(124deg, #05b4c8, #00376b);
+} */
+
+.token-visual-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 35px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  grid-template-columns: repeat(3, max-content); 
+  gap: 40px 50px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Each pair (label — connector — value) */
+.token-pair {
+  display: flex;
+  align-items: center;
+}
+
+.token-label,
+.token-value {
+  width: 150px;
+  padding: 12px 0;
+  text-align: center;
+  border: 1px solid #0ac0d8;
+  border-radius: 6px;
+  background: rgba(10,170,200,0.18);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.connector {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(124deg, #05b4c8, #00376b);
+}
+
+/* Force rows EXACTLY like your image */
+.token-pair:nth-child(1),
+.token-pair:nth-child(2),
+.token-pair:nth-child(3),
+.token-pair:nth-child(4),
+.token-pair:nth-child(5),
+.token-pair:nth-child(6) {
+  /* Top row */
+}
+
+.token-pair:nth-child(7),
+.token-pair:nth-child(8),
+.token-pair:nth-child(9),
+.token-pair:nth-child(10) {
+  /* Bottom row centered */
+}
+
+
+/* .token-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, max-content); 
+  gap: 40px 50px;
+  justify-content: center;
+  align-items: center;
+}
+
+.token-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.token-label,
+.token-value {
+  width: 150px;
+  padding: 12px 0;
+  text-align: center;
+  border: 1px solid #0ac0d8;
+  border-radius: 6px;
+  background: rgba(10,170,200,0.18);
+  white-space: nowrap;
+}
+
+.connector {
+  width: 55px;
+  height: 2px;
+  background: linear-gradient(124deg, #05b4c8, #00376b);
+} */
+
+/* ========== THEME CUSTOMIZATION ========== */
+.tokenomics-section.dark .token-value {
+  background: rgba(0, 212, 255, 0.35);
+}
+
+.tokenomics-section.dark .token-label {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.tokenomics-section.light .token-value {
+  background: linear-gradient(124.93deg, #05B4C8 12.67%, #00376B 87.18%);
+  color: #fff;
+}
+
+.tokenomics-section.light .token-label {
+  background: #000000;
+  color: #fff;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+/* Large Tablets (max 1200px) → 3 columns */
+@media (max-width: 1200px) {
+  .token-visual-grid {
+  grid-template-columns: repeat(2, auto);
+  gap: 20px 25px;
+  justify-content: center;
+}
+}
+
+/* Mobile (max 650px) → 1 column, vertical layout */
+@media (max-width: 768px) {
+  .token-visual-grid {
+    grid-template-columns: repeat(1, auto);
+    gap: 20px;
+  }
+
+  .connector {
+    width: 40px;
+  }
+
+  .token-label,
+  .token-value {
+    width: 132px;  
+    max-width: 132px;
+  }
+  .token-heading {
+  font-size: 1.3rem;
+}
+
+}
+
+@media (max-width: 370px) {
+  
+  .token-visual-grid {
+    grid-template-columns: repeat(1, auto);
+    gap: 20px;
+  }
+
+   .connector {
+    width: 25px;
+  }
+
+  .token-label,
+  .token-value {
+    width: 110px;  
+    max-width: 110px;
+    min-width: 80px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,125 @@
+.fancy-btn2 {
+  --border-bg: linear-gradient(124.93deg, #05B4C8 12.67%, #00376B 87.18%);
+  width: 220px;
+  height: 50px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  clip-path: polygon(
+    7% 0,
+    34% 0,
+    40% 14%,
+    70% 15%,
+    71% 0,
+    100% 0,
+    100% 56%,
+    91% 100%,
+    0 100%,
+    0 46%
+  );
+  background: var(--border-bg);       /* gradient border background */
+  padding: 2px;                       /* border thickness */
+  box-sizing: border-box;
+}
+
+/* TRUE BORDER FIX — using outline simulation */
+.fancy-btn2::before {
+  content: "";
+  position: absolute;
+  inset: 2;
+
+  background: var(--border-bg);
+  background-size: 300% 300%;
+  animation: fancyMoveBorder 5s linear infinite;
+
+  /* apply the same clip-path as border */
+  clip-path: polygon(
+    7% 0,
+    34% 0,
+    40% 14%,
+    70% 15%,
+    71% 0,
+    100% 0,
+    100% 56%,
+    91% 100%,
+    0 100%,
+    0 46%
+  );
+  z-index: -2;
+}
+
+/* INNER SHAPE (background layer) */
+.fancy-btn2::after {
+  content: "";
+  position: absolute;
+  inset: var(--border);
+
+  background: var(--bg);
+
+  /* inner shape must be smaller using SAME clip-path */
+  clip-path: polygon(
+    7% 0,
+    34% 0,
+    40% 14%,
+    70% 15%,
+    71% 0,
+    100% 0,
+    100% 56%,
+    91% 100%,
+    0 100%,
+    0 46%
+  );
+
+  z-index: -1;
+  inset: 0;
+}
+
+.fancy-btn2:hover {
+  transform: scale(1.05);
+}
+
+/* BORDER ANIMATION */
+@keyframes fancyMoveBorder {
+  0% { background-position: 50% 0%; }
+  50% { background-position: 50% 100%; }
+  100% { background-position: 50% 0%; }
+}
+.fancy-btn2-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #373737;               /* your button inner bg */
+  clip-path: inherit;                /* same clipped shape */
+  font-family: "Science Gothic";
+  font-size: 15px;
+  text-transform: uppercase;
+  color: white; /* or whatever text color */
+}
+
+
+.fancy-btn3-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #373737;            
+  clip-path: inherit;                
+  font-family: "Science Gothic";
+  font-size: 20px;
+ font-weight: 400;
+  
+color:  linear-gradient(124.93deg, #05B4C8 12.67%, #00376B 87.18%);
+}
+
+
+
+
+
+
+
+

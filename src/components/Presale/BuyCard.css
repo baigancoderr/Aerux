@@ -1,0 +1,406 @@
+.buy-main {
+  padding: 10px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  
+}
+
+/* RIGHT IMAGE */
+.buy-right img {
+  width: 500px;
+  max-width: 100%;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* WRAPPER */
+.buy-card-wrapper {
+  position: relative;
+  width: fit-content;
+}
+
+/* OUTER BORDER */
+.buy-card-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+ 
+  background: linear-gradient(124deg, #05B4C8, #FFFFFF);
+  clip-path: polygon(0 0, 91% 0, 100% 10%, 100% 100%, 8% 100%, 0 89%);
+  z-index: 1;
+}
+
+/* INNER FILL */
+.buy-card-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+
+  background: #000;
+  clip-path: polygon(0 0, 91% 0, 100% 10%, 100% 100%, 8% 100%, 0 89%);
+  z-index: 2;
+}
+
+/* CARD CONTENT */
+.buy-card {
+  position: relative;
+  z-index: 3;
+  padding: 35px;
+  width: 480px;
+ 
+  background: transparent;
+  color: white;
+}
+
+/* HEADING */
+.buy-heading {
+  font-family: "Borned";
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+/* TOKEN SELECT */
+.token-select {
+  font-family: "Audiowide", sans-serif;
+  width: fit-content;
+  margin: auto;
+  padding: 11px 42px;
+  border-radius: 6px;
+  background: linear-gradient(124deg, #05B4C8, #00376B);
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  clip-path: polygon(0 0, 96% 0, 100% 26%, 100% 100%, 5% 100%, 0 76%);
+  font-size: 20px;
+}
+.token-select img {
+  height: 22px;
+}
+
+/* LABEL */
+.input-label {
+  display: block;
+  margin-top: 28px;
+  margin-bottom: 10px;
+  font-family: "Science Gothic";
+  font-size: 1rem;
+}
+.input-label span {
+  background: linear-gradient(150deg, #00E5FF, #FFFFFF);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================
+   NEW INPUT WRAPPER (BEFORE + AFTER BORDER + CLIPPATH)
+   ========================================================== */
+.input-wrapper {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.input-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(124deg, #05B4C8, #00376B);
+  clip-path: polygon(0 0, 96% 0, 100% 35%, 100% 100%, 5% 100%, 0 70%);
+  z-index: 1;
+}
+
+.input-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 8px;
+  background: #000;
+  clip-path: polygon(0 0, 96% 0, 100% 35%, 100% 100%, 5% 100%, 0 70%);
+  z-index: 2;
+}
+
+/* SAFE INPUT BOX INSIDE */
+.input-box {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: 100%;
+  height: 56px;
+  border-radius: 8px;
+  /* background: rgba(10,20,30,0.7); */
+  overflow: hidden;
+  
+}
+
+/* ICON AREA */
+.left-area {
+  display: flex;
+  align-items: center;
+  padding: 18px;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.input-icon {
+  width: 35px;
+}
+
+.divider {
+  width: 1px;
+  background: #0ff;
+}
+
+.input-box input {
+  flex: 1;
+  padding-left: 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: "Science Gothic";
+  font-size: 1rem;
+  color: #00E5FF90;
+}
+
+.input-box input::placeholder {
+  font-family: "Science Gothic";
+  font-size: 1rem;
+  color: #00E5FF90;
+}
+
+
+
+
+/* BUTTON ROW */
+.button-row {
+  margin: 25px;
+  display: flex;
+  justify-content: space-between;
+  gap:12px;
+}
+
+/* ===========================
+   COMMON WRAPPER WITH CLIP-PATH
+   =========================== */
+.btn-wrap {
+  position: relative;
+  width: 40%;
+  display: flex;
+  margin: auto;
+}
+
+/* OUTER BORDER (BEFORE) */
+.btn-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  
+
+  /* DEFAULT — will be overridden by btn-wrap-1 or btn-wrap-2 */
+  background: linear-gradient(124deg, #FFFFFF, #FFFFFF);
+
+  clip-path: polygon(7% 0, 34% 0, 40% 14%, 70% 15%, 71% 0, 100% 0, 100% 56%, 91% 100%, 0 100%, 0 46%);
+  z-index: 1;
+}
+
+/* INNER BLACK FILL (AFTER) */
+.btn-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0.7px;
+  
+  background: #000;
+
+  clip-path: polygon(7% 0, 34% 0, 40% 14%, 70% 15%, 71% 0, 100% 0, 100% 56%, 91% 100%, 0 100%, 0 46%);
+  z-index: 2;
+}
+
+/* ACTUAL BUTTON ON TOP */
+.border-btn {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 14px 0;
+  background: transparent;
+  border: none;
+  color: white;
+ font-family: "Science Gothic";
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+/* ===============================
+   INDIVIDUAL BUTTON BORDER COLORS
+   =============================== */
+
+/* 1st button → WHITE BORDER */
+.btn-wrap-1::before {
+  background: linear-gradient(124deg, #FFFFFF, #FFFFFF);
+ 
+}
+
+/* 2nd button → BLUE GRADIENT BORDER */
+.btn-wrap-2::before {
+  background: linear-gradient(124.93deg, #05B4C8 12.67%, #00376B 87.18%);
+}
+
+
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+.buy-main {
+    padding: 50px 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.buy-card {
+    position: relative;
+    z-index: 3;
+    padding: 35px;
+   width: 434px;
+    background: transparent;
+    color: white;
+   
+}
+.btn-wrap {
+  position: relative;
+  width: 50%;
+  display: flex;
+  margin: auto;
+}
+}
+
+
+
+@media (max-width: 1000px) {
+  .buy-main {
+    flex-direction: column;
+    text-align: center;
+  }
+ 
+}
+
+@media (max-width: 550px) {
+      .buy-card {
+        position: relative;
+        z-index: 3;
+        padding: 35px 10px;
+        width: 90%;
+        margin: auto;
+        background: transparent;
+        color: white;
+      }
+.buy-main {
+    padding: 10px 3%;}
+
+
+
+      .buy-heading {
+    font-family: "Borned";
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 15px;
+      }
+
+      .button-row {
+        flex-direction: column;
+      }
+      .input-label {
+        font-size: 0.8rem;
+        font-size: 0.8rem;
+      }
+.btn-wrap {
+  position: relative;
+  width: 70%;
+  display: flex;
+  margin: auto;
+}
+
+.input-box input {
+  border-left:0.5px solid  #00E5FF;
+}
+.buy-right img {
+  padding-left: 20px;
+  
+}
+.buy-right{
+overflow: hidden;
+}
+    }
+     
+
+    /* ================================
+   TOP MAIN HEADING + DESCRIPTION
+   ================================ */
+.buy-top-heading {
+  font-family: "Borned";
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 47px;
+  text-align: center;
+  text-transform: capitalize;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  max-width: 580px;
+  margin: auto;
+  margin-top: 100px;
+
+ 
+}
+
+.buy-top-heading span {
+  /* background: linear-gradient(124.93deg, #00E5FF 0%, #FFFFFF 50%, #00E5FF 100%); */
+  background: linear-gradient(124.93deg,  #00E5FF 50.49%, #00E5FF 98.99%);
+
+  
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.buy-top-desc {
+  font-family: "Science Gothic";
+  font-weight: 300;
+  font-size: 1.1rem;
+  line-height: 30px;
+  text-align: center;
+  letter-spacing: 4%;
+  color: #ffffff;
+  max-width: 650px;
+  margin: 0 auto 40px auto;
+}
+
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 550px) {
+  .buy-top-heading {
+    font-size: 19px;
+    line-height: 1.5;
+    margin-top: 50px;
+    text-align: left;
+    padding: 0 22px;
+  }
+
+  .buy-top-desc {
+    font-size: 14px;
+    line-height: 24px;
+    padding: 0 20px;
+    margin-top: 10px;
+    text-align: left;
+  }
+}
+
+
+.bt1{
+  color: #000 !important;
+  font-weight: 600 !important;
+}
