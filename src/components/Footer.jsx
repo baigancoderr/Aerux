@@ -24,9 +24,9 @@ export default function Footer() {
           </p>
 
           <div className="footer-social">
-            {/* <a href="https://t.me/Aeruxcommunity">
+            <a href="https://x.com/AeruxToken">
             <img src={xIcon} alt="x" />
-            </a> */}
+            </a>
             <a href="https://www.instagram.com/aerux_token/">
             <img src={instaIcon} alt="instagram" />
             </a>

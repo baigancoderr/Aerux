@@ -329,15 +329,15 @@ const Presale = () => {
              <FaTelegramPlane className="social-icon" />
            </a>
            
-            {/* <a
-              href="https://t.me/Aeruxcommunity"
+            <a
+              href="https://x.com/AeruxToken"
               target="_blank"
               rel="noreferrer"
               className="icon-btn"
               aria-label="Twitter"
             >
               <img src={theme === "dark" ? twitterIcon : twitterLight} alt="twitter" />
-            </a> */}
+            </a>
 
             <a
               href="https://www.youtube.com/@AeruxURX"
