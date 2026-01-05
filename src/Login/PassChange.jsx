@@ -13,8 +13,9 @@ import underlineLight from "../../src/assets/HeroHeader/underline_light.png";
 
 import robo from "../../src/assets/Login/robo.png";
 
-import email from "../../src/assets/Login/mail.png";
+// import email from "../../src/assets/Login/mail.png";
 import eye from "../../src/assets/Login/eye.png";
+import emailll from "../../src/assets/Login/mail.png";
 
 import { useNavigate } from "react-router-dom";
 import { login } from "../Api/authApi";
@@ -190,7 +191,7 @@ const PassChange = () => {
                     <form className="auth-form" onSubmit={handleLogin}>
                       <label className="auth-label">Email</label>
                       <div className="auth-input-group">
-                        <span className="auth-icon"><img src={email} alt="email icon" /></span>
+                        <span className="auth-icon"><img src={emailll} alt="email icon" /></span>
                         <input 
                           type="email" 
                           className="auth-input" 
