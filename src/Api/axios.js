@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  // baseURL: "http://localhost:5000/api/", 
-  baseURL: "https://backendapi.aerux.io/api/",
+  baseURL: "http://localhost:5000/api/", 
+  // baseURL: "https://backendapi.aerux.io/api/",
   headers: {
     "Content-Type": "application/json",
   },
@@ -25,6 +25,25 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response) {
+      // Handle 401 Unauthorized or Invalid token
+      if (
+        error.response.status === 401 ||
+        error.response.data?.message === "Invalid token" ||
+        error.response.data?.message?.toLowerCase().includes("invalid token")
+      ) {
+        // Clear storage
+        localStorage.clear();
+        // Clear cookies
+        document.cookie.split(";").forEach((c) => {
+          document.cookie = c
+            .replace(/^ +/, "")
+            .replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+        });
+        // Redirect to signin
+        if (window.location.pathname !== "/signin" && window.location.pathname !== "/logout") {
+          window.location.href = "/signin";
+        }
+      }
       // Server responded with error status
       return Promise.reject(error);
     } else if (error.request) {

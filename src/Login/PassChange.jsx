@@ -79,9 +79,8 @@ const PassChange = () => {
       // Store token
       localStorage.setItem("token", response.data.token);
       
-      // Redirect or show success
-      alert(response.data.message || "Login successful!");
-      navigate("/"); // or navigate to dashboard/home
+      // Redirect to Dashboard after successful login
+      navigate("/user/dashboard", { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || "Login failed. Please try again.");
       console.error("Login Error:", err);

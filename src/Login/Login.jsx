@@ -17,9 +17,11 @@ import robo from "../../src/assets/Login/robo.png";
 import emailIcon from "../../src/assets/Login/mail.png"
 import eyeIcon from "../../src/assets/Login/eye.png";
 
+import { useNavigate } from "react-router-dom";
 import { login, sendVerifyOtp } from "../Api/authApi";
 
 const Login = () => {
+  const navigate = useNavigate();
   const { theme, setTheme } = useContext(ThemeContext);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -84,11 +86,8 @@ const Login = () => {
       // Store token
       localStorage.setItem("token", res.data.token);
 
-      // Show success message
-      alert(res.data.message || "Login successful!");
-      
-      // Redirect to home page (you can change this to /dashboard if needed)
-      window.location.href = "/";
+      // Redirect to Dashboard after successful login
+      navigate("/user/dashboard", { replace: true });
     } catch (error) {
       // Handle 403 - User not verified
       if (error.response?.status === 403 && error.response?.data?.verified === false) {

@@ -35,3 +35,7 @@ export const updatePaymentType = (data) =>
 // Change Password (authenticated users)
 export const changePassword = (data) =>
   api.post("/auth/change-password", data);
+
+// api/user.js
+export const getUserProfile = (page = 1, limit = 5) =>
+  api.get(`/auth/profile?page=${page}&limit=${limit}`);

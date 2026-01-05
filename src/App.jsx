@@ -33,13 +33,33 @@ import "./i18n";
 import Forgototp from "./Login/Forgototp";
 import ResetPassword from "./Login/ResetPassword";
 import CryptoPayment from "./Login/CryptoPayment";
+import Logout from "./Login/Logout";
+import Dashboard from "./components/dashboard/Dashboard";
+import { getUserProfile } from "./Api/authApi";
+import { useEffect, useState } from "react";
 
 function App() {
+  // fetch user profile from api
+   const [userProfile, setUserProfile] = useState(null);
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      try {
+        const response = await getUserProfile();
+        console.log("User Profile:", response.data);
+        setUserProfile(response.data);
+      } catch (error) {
+        console.error("Error fetching user profile:", error);
+      }
+    };
+
+    fetchUserProfile();
+  }, []);
+ 
+
   return (
     <ThemeProvider>
       <BrowserRouter>
         <Routes>
-
           {/* ===== HOME ===== */}
           <Route
             path="/"
@@ -83,11 +103,12 @@ function App() {
           {/* Optional (if needed) */}
           <Route path="/signin" element={<PassChange />} />
 
- <Route path="/forgototp" element={<Forgototp />} />
-<Route path="/continue" element={<ResetPassword />} />
-<Route path="/cryptopayment" element={<CryptoPayment />} />
+          <Route path="/forgototp" element={<Forgototp />} />
+          <Route path="/continue" element={<ResetPassword />} />
+          <Route path="/cryptopayment" element={<CryptoPayment />} />
+          <Route path="/logout" element={<Logout />} />
 
-
+          <Route path="/user/dashboard" element={<Dashboard />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>
