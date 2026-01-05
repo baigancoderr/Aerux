@@ -320,7 +320,7 @@ const Presale = () => {
           <div className="floating-set" role="navigation" aria-label="social links">
            
               <a
-             href="https://t.me/Aeruxcommunity"
+             href="https://t.me/AeruxOfficial"
              target="_blank"
              rel="noreferrer"
              className="icon-btn"
@@ -332,6 +332,7 @@ const Presale = () => {
             <a
               href="https://x.com/AeruxToken"
               target="_blank"
+
               rel="noreferrer"
               className="icon-btn"
               aria-label="Twitter"

@@ -30,7 +30,7 @@ export default function Footer() {
             <a href="https://www.instagram.com/aerux_token/">
             <img src={instaIcon} alt="instagram" />
             </a>
-            <a href="https://t.me/Aeruxcommunity">
+            <a href="https://t.me/AeruxOfficial">
             <img src={telegramIcon} alt="telegram" />
           </a>
           <a href="https://www.youtube.com/@AeruxURX">
