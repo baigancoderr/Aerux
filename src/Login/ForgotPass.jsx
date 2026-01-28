@@ -12,7 +12,7 @@ import bgVideoLight from "../../src/assets/HeroHeader/presale.mp4";
 import underlineDark from "../../src/assets/HeroHeader/underline_dark.png";
 import underlineLight from "../../src/assets/HeroHeader/underline_light.png";
 import robo from "../../src/assets/Login/robo-reset.png";
-import email from "../../src/assets/Login/mail.png";
+import emaill from "../../src/assets/Login/mail.png";
 
 const PassChange = () => {
   const navigate = useNavigate();
@@ -205,7 +205,7 @@ const PassChange = () => {
 
                 <div className="fp-input-box">
                   <span className="fp-icon">
-                    <img src={email} alt="email" />
+                    <img src={emaill} alt="email" />
                   </span>
                   <input
                     type="email"

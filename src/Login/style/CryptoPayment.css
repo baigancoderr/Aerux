@@ -347,3 +347,261 @@
     
 }
 }
+
+/* ========== Success Modal (Responsive) ========== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.modal-content {
+  background-color: #1a1a2e;
+  border-radius: 15px;
+  padding: 30px;
+  max-width: 450px;
+  width: 100%;
+  border: 2px solid #00d6ff;
+  box-shadow: 0 0 30px rgba(0, 214, 255, 0.3);
+  animation: modalFadeIn 0.3s ease-out;
+  margin: auto;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.modal-success-icon {
+  width: 60px;
+  height: 60px;
+  background-color: #00d6ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+}
+
+.modal-success-icon span {
+  font-size: 30px;
+  color: #000;
+}
+
+.modal-title {
+  color: #00d6ff;
+  font-size: 24px;
+  margin: 0 0 10px 0;
+  font-weight: bold;
+}
+
+.modal-subtitle {
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+}
+
+.modal-field-block {
+  background-color: #0d0d1a;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.modal-field-block:last-of-type {
+  margin-bottom: 25px;
+}
+
+.modal-field-label {
+  color: #888;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.modal-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #1a1a2e;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.modal-field-value {
+  color: #00d6ff;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  word-break: break-all;
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-field-value.sponsor {
+  color: #fff;
+}
+
+.modal-copy-btn {
+  background-color: #00d6ff;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #000;
+  font-weight: bold;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.modal-copy-btn.copied {
+  background-color: #00ff88;
+}
+
+.modal-warning-box {
+  background-color: rgba(255, 136, 0, 0.125);
+  border: 1px solid #ff8800;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.modal-warning-text {
+  color: #ff8800;
+  font-size: 13px;
+  margin: 0;
+  text-align: center;
+}
+
+.modal-ok-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #00d6ff;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-ok-btn:hover {
+  background-color: #00b8e6;
+}
+
+/* Modal Responsive */
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 12px;
+    align-items: flex-start;
+    padding-top: 24px;
+  }
+
+  .modal-content {
+    padding: 20px 16px;
+    max-height: none;
+    border-radius: 12px;
+  }
+
+  .modal-success-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 12px;
+  }
+
+  .modal-success-icon span {
+    font-size: 24px;
+  }
+
+  .modal-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .modal-subtitle {
+    font-size: 12px;
+  }
+
+  .modal-field-block {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .modal-field-block:last-of-type {
+    margin-bottom: 20px;
+  }
+
+  .modal-field-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .modal-field-value {
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .modal-copy-btn {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .modal-warning-box {
+    padding: 10px;
+  }
+
+  .modal-warning-text {
+    font-size: 12px;
+  }
+
+  .modal-ok-btn {
+    padding: 14px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .modal-content {
+    padding: 16px 12px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+  }
+
+  .modal-field-value {
+    font-size: 14px;
+  }
+}

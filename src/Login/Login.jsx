@@ -82,12 +82,18 @@ const Login = () => {
       });
 
       console.log("Login Success:", res.data);
-
+      
       // Store token
       localStorage.setItem("token", res.data.token);
 
-      // Redirect to Dashboard after successful login
-      navigate("/user/dashboard", { replace: true });
+      // Check if email is specifically "urxaerux@gmail.com", redirect accordingly
+      if (res.data.user?.email === "urxaerux@gmail.com") {
+        // Redirect to Dashboard if email is urxaerux@gmail.com
+        navigate("/user/dashboard", { replace: true });
+      } else {
+        // Redirect to home page for other emails
+        navigate("/", { replace: true });
+      }
     } catch (error) {
       // Handle 403 - User not verified
       if (error.response?.status === 403 && error.response?.data?.verified === false) {

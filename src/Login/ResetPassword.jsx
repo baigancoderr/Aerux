@@ -30,7 +30,7 @@ import underlineLight from "../../src/assets/HeroHeader/underline_light.png";
 import robo from "../../src/assets/Login/robo-change.png";
 
 import email from "../../src/assets/Login/mail.png";
-import eye from "../../src/assets/Login/eye.png";
+// import eye from "../../src/assets/Login/eye.png";
 const ResetPassword = () => {
   const navigate = useNavigate();
   // const { theme } = useContext(ThemeContext);
@@ -368,7 +368,7 @@ const ResetPassword = () => {
           {/* New Password */}
           <label className="rp-label">New Password</label>
           <div className="rp-field">
-            <span className="rp-icon"><img src={eye} alt="" /></span>
+            {/* <span className="rp-icon"><img src={eye} alt="" /></span> */}
             <input
               type={showPassword ? "text" : "password"}
               className="rp-input"
@@ -382,18 +382,13 @@ const ResetPassword = () => {
               required
               autoComplete="new-password"
             />
-            <span 
-              onClick={() => setShowPassword(!showPassword)}
-              style={{ cursor: "pointer", marginLeft: "10px" }}
-            >
-              👁️
-            </span>
+          
           </div>
 
           {/* Confirm Password */}
           <label className="rp-label">Confirm New Password</label>
           <div className="rp-field">
-            <span className="rp-icon"><img src={eye} alt="eye icon" /></span>
+            {/* <span className="rp-icon"><img src={eye} alt="eye icon" /></span> */}
             <input
               type={showConfirmPassword ? "text" : "password"}
               className="rp-input"
@@ -407,12 +402,7 @@ const ResetPassword = () => {
               required
               autoComplete="new-password"
             />
-            <span 
-              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              style={{ cursor: "pointer", marginLeft: "10px" }}
-            >
-              👁️
-            </span>
+           
           </div>
 
           {/* Actions */}

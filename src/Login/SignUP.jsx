@@ -128,20 +128,16 @@ const SignUp = () => {
         termsAccepted: formData.termsAccepted,
       });
 
-      // Signup successful - Save email in localStorage
+      // Signup successful - Save email, user_id and sponsor_id in localStorage
       localStorage.setItem("userEmail", userEmail);
-      console.log("✅ Signup successful, email saved to localStorage:", userEmail);
-      console.log("📋 Verification - localStorage.getItem('userEmail'):", localStorage.getItem("userEmail"));
+      localStorage.setItem("newUserId", response.data.user_id);
+      localStorage.setItem("newSponsorId", formData.sponsorId || "URX00001");
       
-      // Small delay to ensure localStorage is saved
       setTimeout(() => {
-        // Redirect to crypto payment page
-        console.log("🔄 Redirecting to /cryptopayment");
         navigate("/cryptopayment", { replace: true });
       }, 100);
     } catch (err) {
       setError(err.response?.data?.message || "Signup failed. Please try again.");
-      console.error("Signup Error:", err);
     } finally {
       setLoading(false);
     }
@@ -189,10 +185,8 @@ const SignUp = () => {
         .sort((a, b) => a.localeCompare(b));
 
       setCountries(sortedCountries);
-
-      console.log("✅ Countries loaded:", sortedCountries.length);
     } catch (err) {
-      console.error("❌ Country fetch error:", err);
+      // Country fetch failed
     }
   };
 

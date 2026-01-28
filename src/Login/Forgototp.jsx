@@ -28,7 +28,7 @@ import underlineLight from "../../src/assets/HeroHeader/underline_light.png";
 
 import robo from "../../src/assets/Login/robo-reset.png";
 
-import email from "../../src/assets/Login/mail.png";
+import emaill from "../../src/assets/Login/mail.png";
 // import eye from "../../src/assets/Login/eye.png";
 const Forgototp = () => {
   const navigate = useNavigate();
@@ -349,27 +349,13 @@ const Forgototp = () => {
             setMessage("");
 
             try {
-              console.log("🚀 Calling verifyForgotPasswordOtp API...");
-              console.log("📤 Request data:", { email, otp });
-              
-              // Verify OTP with backend
               const response = await verifyForgotPasswordOtp({ email, otp });
-              
-              console.log("✅ OTP Verification Response:", response.data);
               setMessage(response.data.message || "OTP verified successfully");
-              
-              // Store OTP and email for next step
               localStorage.setItem("forgotPasswordOtp", otp);
-              
-              // Navigate to reset password page after success
               setTimeout(() => {
-                console.log("🔄 Navigating to /continue");
                 navigate("/continue");
               }, 1000);
             } catch (err) {
-              console.error("❌ OTP Verification Error:", err);
-              console.error("📋 Error Response:", err.response);
-              console.error("📋 Error Data:", err.response?.data);
               setError(
                 err.response?.data?.message || 
                 err.message ||
@@ -384,7 +370,7 @@ const Forgototp = () => {
           {/* Email Display */}
           <label className="fp-label">Email</label>
           <div className="fp-input-box">
-            <span className="fp-icon"><img src={email} alt="email icon" /></span>
+            <span className="fp-icon"><img src={emaill} alt="email icon" /></span>
             <input
               type="email"
               className="fp-input"
@@ -407,7 +393,7 @@ const Forgototp = () => {
             </div>
           )}
           <div className="fp-input-box">
-            <span className="fp-icon"><img src={email} alt="otp icon" /></span>
+            <span className="fp-icon"><img src={emaill} alt="otp icon" /></span>
             <input
               type="text"
               className="fp-input"

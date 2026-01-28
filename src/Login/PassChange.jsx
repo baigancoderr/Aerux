@@ -79,8 +79,14 @@ const PassChange = () => {
       // Store token
       localStorage.setItem("token", response.data.token);
       
-      // Redirect to Dashboard after successful login
-      navigate("/user/dashboard", { replace: true });
+      // Check if email is specifically "urxaerux@gmail.com", redirect accordingly
+      if (response.data.user?.email === "urxaerux@gmail.com") {
+        // Redirect to Dashboard if email is urxaerux@gmail.com
+        navigate("/user/dashboard", { replace: true });
+      } else {
+        // Redirect to home page for other emails
+        navigate("/", { replace: true });
+      }
     } catch (err) {
       setError(err.response?.data?.message || "Login failed. Please try again.");
       console.error("Login Error:", err);

@@ -40,6 +40,12 @@ const CryptoPayment = () => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  
+  // Modal state
+  const [showModal, setShowModal] = useState(false);
+  const [newUserId, setNewUserId] = useState("");
+  const [newSponsorId, setNewSponsorId] = useState("");
+  const [copiedField, setCopiedField] = useState("");
 
   const copyAmount = () => {
     navigator.clipboard.writeText(amount);
@@ -61,19 +67,14 @@ const CryptoPayment = () => {
   useEffect(() => {
     const loadEmail = () => {
       const storedEmail = localStorage.getItem("userEmail");
-      console.log("🔍 Checking localStorage for userEmail:", storedEmail);
       if (storedEmail) {
         setEmail(storedEmail);
-        console.log("✅ Email loaded from localStorage:", storedEmail);
       } else {
-        console.log("⚠️ No email found in localStorage");
-        // Try to get from URL params or other sources
         const urlParams = new URLSearchParams(window.location.search);
         const emailParam = urlParams.get("email");
         if (emailParam) {
           setEmail(emailParam);
           localStorage.setItem("userEmail", emailParam);
-          console.log("✅ Email loaded from URL params:", emailParam);
         }
       }
     };
@@ -111,27 +112,23 @@ const CryptoPayment = () => {
     setMessage("");
 
     try {
-      console.log("🔄 Updating payment type:", {
-        email: currentEmail,
-        paymentType: paymentStatus,
-      });
       const response = await updatePaymentType({
         email: currentEmail,
         paymentType: paymentStatus.trim(),
       });
 
-      console.log("✅ Payment type updated:", response.data);
       setMessage(
         response.data.message || "Payment status updated successfully!"
       );
 
-      // Clear message after 3 seconds
-      setTimeout(() => {
-        navigate("/signin");
-        setMessage("");
-      }, 3000);
+      // Get user_id and sponsor_id from localStorage and show modal
+      const storedUserId = localStorage.getItem("newUserId");
+      const storedSponsorId = localStorage.getItem("newSponsorId");
+      
+      setNewUserId(storedUserId || "N/A");
+      setNewSponsorId(storedSponsorId || "N/A");
+      setShowModal(true);
     } catch (err) {
-      console.error("❌ Update payment type error:", err);
       setError(
         err.response?.data?.message ||
           "Failed to update payment status. Please try again."
@@ -139,6 +136,24 @@ const CryptoPayment = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  // Handle modal close - redirect to login and clear registration data
+  const handleModalClose = () => {
+    // Clear registration related data from localStorage
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("newUserId");
+    localStorage.removeItem("newSponsorId");
+    
+    setShowModal(false);
+    navigate("/signin", { replace: true });
+  };
+
+  // Copy to clipboard with feedback
+  const copyToClipboard = (text, field) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(""), 2000);
   };
 
   const underlineSVG = theme === "dark" ? underlineDark : underlineLight;
@@ -494,6 +509,64 @@ const CryptoPayment = () => {
         </div>
         <div className="vertical-brand">A E R U X</div>
       </div>
+
+      {/* Success Modal - Responsive */}
+      {showModal && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            {/* Modal Header */}
+            <div className="modal-header">
+              <div className="modal-success-icon">
+                <span>✓</span>
+              </div>
+              <h2 className="modal-title">Registration Successful!</h2>
+              <p className="modal-subtitle">Your account has been created successfully</p>
+            </div>
+
+            {/* User ID Field */}
+            <div className="modal-field-block">
+              <label className="modal-field-label">Your User ID</label>
+              <div className="modal-field-row">
+                <span className="modal-field-value">{newUserId}</span>
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(newUserId, "userId")}
+                  className={`modal-copy-btn ${copiedField === "userId" ? "copied" : ""}`}
+                >
+                  <FaRegCopy />
+                  {copiedField === "userId" ? "Copied!" : "Copy"}
+                </button>
+              </div>
+            </div>
+
+            {/* Sponsor ID Field */}
+            <div className="modal-field-block">
+              <label className="modal-field-label">Sponsor ID</label>
+              <div className="modal-field-row">
+                <span className="modal-field-value sponsor">{newSponsorId}</span>
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(newSponsorId, "sponsorId")}
+                  className={`modal-copy-btn ${copiedField === "sponsorId" ? "copied" : ""}`}
+                >
+                  <FaRegCopy />
+                  {copiedField === "sponsorId" ? "Copied!" : "Copy"}
+                </button>
+              </div>
+            </div>
+
+            {/* Important Note */}
+            <div className="modal-warning-box">
+              <p className="modal-warning-text">⚠️ Please save your User ID.</p>
+            </div>
+
+            {/* OK Button */}
+            <button type="button" onClick={handleModalClose} className="modal-ok-btn">
+              OK, Go to Login
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

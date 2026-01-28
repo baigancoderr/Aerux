@@ -43,12 +43,17 @@ function App() {
    const [userProfile, setUserProfile] = useState(null);
   useEffect(() => {
     const fetchUserProfile = async () => {
+      // Only fetch profile if user is logged in (token exists)
+      const token = localStorage.getItem("token");
+      if (!token) {
+        return; // Don't fetch if no token
+      }
+
       try {
         const response = await getUserProfile();
-        console.log("User Profile:", response.data);
         setUserProfile(response.data);
       } catch (error) {
-        console.error("Error fetching user profile:", error);
+        // Don't redirect on public pages - let the interceptor handle it for protected routes
       }
     };
 

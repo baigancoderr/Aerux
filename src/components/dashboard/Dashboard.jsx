@@ -22,8 +22,6 @@ function Dashboard() {
       setUsers(res.data.users || res.data.user); // safety
       setTotalPages(res.data.pagination?.totalPages || 1);
     } catch (error) {
-      console.error("Error fetching users", error);
-      
       // Check for 401 or Invalid token
       if (
         error.response?.status === 401 ||
@@ -290,9 +288,11 @@ function Dashboard() {
                 <thead>
                   <tr>
                     <th style={styles.th}>#</th>
+                    <th style={styles.th}>Sponsor ID</th>
                     <th style={styles.th}>User ID</th>
                     <th style={styles.th}>Name</th>
                     <th style={styles.th}>Email</th>
+                    <th style={styles.th}>Mobile</th>
                     <th style={styles.th}>Country</th>
                     <th style={styles.th}>Position</th>
                     <th style={styles.th}>Payment Status</th>
@@ -318,9 +318,11 @@ function Dashboard() {
                         }}
                       >
                         <td style={styles.td}>{(page - 1) * limit + index + 1}</td>
+                        <td style={styles.td}>{user.sponsor_id || "-"}</td>
                         <td style={styles.td}>{user.user_id}</td>
                         <td style={styles.td}>{user.first_name} {user.last_name}</td>
                         <td style={styles.td}>{user.email}</td>
+                        <td style={styles.td}>{user.mobile}</td>
                         <td style={styles.td}>{user.country}</td>
                         <td style={styles.td}>{user.position || "-"}</td>
                         <td style={styles.td}>{user.paymentType || "-"}</td>
@@ -328,7 +330,7 @@ function Dashboard() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan="6" style={styles.noData}>
+                      <td colSpan="7" style={styles.noData}>
                         📭 No data found
                       </td>
                     </tr>

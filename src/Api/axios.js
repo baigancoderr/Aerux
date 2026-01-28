@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000/api/", 
-  // baseURL: "https://backendapi.aerux.io/api/",
+  // baseURL: "http://localhost:5000/api/", 
+  baseURL: "https://backendapi.aerux.io/api/",
   headers: {
     "Content-Type": "application/json",
   },
@@ -31,6 +31,11 @@ api.interceptors.response.use(
         error.response.data?.message === "Invalid token" ||
         error.response.data?.message?.toLowerCase().includes("invalid token")
       ) {
+        // List of public routes that don't require authentication
+        const publicRoutes = ["/", "/presale", "/signup", "/signin", "/forgot", "/forgototp", "/continue", "/cryptopayment"];
+        const currentPath = window.location.pathname;
+        const isPublicRoute = publicRoutes.includes(currentPath);
+
         // Clear storage
         localStorage.clear();
         // Clear cookies
@@ -39,8 +44,8 @@ api.interceptors.response.use(
             .replace(/^ +/, "")
             .replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
         });
-        // Redirect to signin
-        if (window.location.pathname !== "/signin" && window.location.pathname !== "/logout") {
+        // Only redirect to signin if not on a public route and not already on signin/logout
+        if (!isPublicRoute && currentPath !== "/signin" && currentPath !== "/logout") {
           window.location.href = "/signin";
         }
       }
@@ -48,7 +53,6 @@ api.interceptors.response.use(
       return Promise.reject(error);
     } else if (error.request) {
       // Request was made but no response received
-      console.error("Network error - Backend server may be down");
       return Promise.reject({
         response: {
           data: { message: "Network error. Please check if backend server is running." },
