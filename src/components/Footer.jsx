@@ -63,6 +63,13 @@ export default function Footer() {
             <a href="/#roadmap">Roadmap</a>
             <div id="google_translate_element"></div>
           </div>
+
+          <div className="footer-col">
+            <h4>LEGAL</h4>
+            <a href="/terms-and-conditions">Terms and Conditions</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/disclaimer">Disclaimer</a>
+          </div>
         </div>
 
         <div className="footer-spacer"></div>

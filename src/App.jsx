@@ -35,6 +35,12 @@ import ResetPassword from "./Login/ResetPassword";
 import CryptoPayment from "./Login/CryptoPayment";
 import Logout from "./Login/Logout";
 import Dashboard from "./components/dashboard/Dashboard";
+
+/* Legal Pages */
+import TermsAndConditions from "./components/TermsAndConditions";
+import PrivacyPolicy from "./components/PrivacyPolicy";
+import Disclaimer from "./components/Disclaimer";
+
 import { getUserProfile } from "./Api/authApi";
 import { useEffect, useState } from "react";
 
@@ -114,6 +120,11 @@ function App() {
           <Route path="/logout" element={<Logout />} />
 
           <Route path="/user/dashboard" element={<Dashboard />} />
+
+          {/* ===== LEGAL PAGES ===== */}
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>
