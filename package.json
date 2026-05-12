@@ -13,12 +13,14 @@
     "axios": "^1.13.2",
     "gsap": "^3.13.0",
     "i18next": "^25.7.3",
+    "ethers": "^6.13.5",
     "i18next-browser-languagedetector": "^8.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-i18next": "^16.5.0",
     "react-icons": "^5.5.0",
     "react-router-dom": "^7.11.0",
+    "react-toastify": "^11.0.5",
     "swiper": "^12.0.3"
   },
   "devDependencies": {
@@ -26,6 +28,8 @@
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
+    "@reown/appkit": "^1.7.3",
+    "@reown/appkit-adapter-ethers": "^1.7.3",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",

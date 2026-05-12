@@ -1,0 +1,6 @@
+export const PRESALE_ADDRESS = '0xB2B37Bd5D690194FE75bd713dED9459A3C8BBbC0';
+export const USDT_ADDRESS = '0x55d398326f99059fF775485246999027B3197955';
+export const TOKEN_ADDRESS = '0x0A0b7965BEDadef90Bf87461ffd7E63A86261c08';
+ 
+ export const MIN_INVESTMENT_USD = 0.1; // Minimum investment in USD
+ export const TOKEN_PRICE = 0.01; // Price per token in USD
