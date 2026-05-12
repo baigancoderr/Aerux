@@ -281,7 +281,7 @@ export default function BuyCard() {
             {/* INPUT 2 WRAPPER */}
             <label className="input-label">
               Amount You Get{" "}
-              <span>(B{parseFloat(smcBalance).toFixed(2)} URX) </span>
+              <span>({parseFloat(smcBalance).toFixed(2)} URX) </span>
             </label>
 
             <div className="input-wrapper">
