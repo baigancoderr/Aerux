@@ -75,7 +75,7 @@ const Presale = () => {
       const soldInTokens = Number(sold) / 1e18;
       const raisedInUSDT = Number(raised) / 1e18;
       const currentPrice =
-        Number(tokenPrice) / 10**18 ? 1 / (Number(tokenPrice) / 10**18) : 0;
+        Number(tokenPrice) / 10 ** 18 ?  (Number(tokenPrice) / 10 ** 18) : 0;
 
       setTotalSold(soldInTokens.toFixed(2));
       setTotalRaised(raisedInUSDT.toFixed(2));
@@ -88,7 +88,7 @@ const Presale = () => {
 
   // Countdown (ends on 20 October 2026)
   const calculateTimeLeft = () => {
-    const endDate = new Date("2026-10-20T09:00:00+05:30").getTime();
+    const endDate = new Date("2026-05-17T09:00:00+05:30").getTime();
     const now = new Date().getTime();
     const diff = endDate - now;
 
@@ -329,22 +329,32 @@ const Presale = () => {
                 </p>
 
                 <div className="progress-wrapper">
-                <div className="progress">
-                  <div className="progress-fill" style={{ width: `${progressPercent}%` }}></div>
+                  <div className="progress">
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${progressPercent}%` }}
+                    ></div>
+                  </div>
+                  <span className="progress-text">
+                    {progressPercent.toFixed(0)}%
+                  </span>
                 </div>
-                <span className="progress-text">{progressPercent.toFixed(0)}%</span>
-              </div>
 
-              <div className="raised-info ">
-                <p  className="raised-amount"><strong>${totalRaised}</strong> / $100,000 • <strong>{totalSold}</strong> URX sold</p>
-              </div>
+                <div className="raised-info ">
+                  <p className="raised-amount">
+                    <strong>${totalRaised}</strong> / $100,000 •{" "}
+                    <strong>{totalSold}</strong> URX sold
+                  </p>
+                </div>
 
                 <div className="price-row">
                   <div className="price-box">
                     <p>Current Price</p>
                     <div className="price-btn-border-wrapper">
                       <div className="price-btn-wrapper">
-                        <button className="price-btn">$ {price.toFixed(2)}</button>
+                        <button className="price-btn">
+                          $ {price.toFixed(4)}
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -353,7 +363,7 @@ const Presale = () => {
                     <p>Next Price</p>
                     <div className="price-btn-border-wrapper">
                       <div className="price-btn-wrapper">
-                        <button className="price-btn">$ 2</button>
+                        <button className="price-btn">$ 0.0073</button>
                       </div>
                     </div>
                   </div>

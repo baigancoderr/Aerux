@@ -51,7 +51,7 @@ export default function BuyCard() {
         new ethers.JsonRpcProvider("https://bsc-dataseed.binance.org/"),
       );
       const tokenPrice = await presaleContract.tokensPerUSDT();
-      setPrice(Number(tokenPrice) / 10**18 ? 1 / (Number(tokenPrice) / 10**18) : 0);
+      setPrice(Number(tokenPrice) / 10**18 ?  (Number(tokenPrice) / 10**18) : 0);
     } catch (err) {
       console.error(err);
     }

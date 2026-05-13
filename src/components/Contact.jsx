@@ -7,7 +7,7 @@ import logo from "../assets/logo/address.png";
 
 
 export default function ContractAddress() {
-  const address = "0xabcdefabcdefabcdefabcdefabcdefabcd";
+  const address = "0x0A0b7965BEDadef90Bf87461ffd7E63A86261c08";
   const [copied, setCopied] = useState(false);
 
   const copyAddress = () => {
