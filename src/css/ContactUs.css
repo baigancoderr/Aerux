@@ -1,0 +1,732 @@
+/* =============================================
+   CONTACT US PAGE
+   Fonts: Borned (headings), Science Gothic (body)
+   Accent: #05B4C8 → #00376B
+============================================= */
+
+.contact-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #fff;
+}
+
+.contact-page.light {
+  background: #f0f8ff;
+  color: #000;
+}
+
+/* =============================================
+   NAVBAR
+============================================= */
+.cn-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(5, 180, 200, 0.18);
+}
+
+.contact-page.light .cn-navbar {
+  background: rgba(240, 248, 255, 0.95);
+  border-bottom-color: rgba(5, 180, 200, 0.25);
+}
+
+.cn-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 5%;
+  gap: 20px;
+}
+
+/* Logo */
+.cn-logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+/* Desktop nav links */
+.cn-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+  justify-content: center;
+}
+
+.cn-nav-item {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: color 0.25s;
+  position: relative;
+}
+
+.contact-page.light .cn-nav-item {
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.cn-nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #05b4c8, #00376b);
+  transition: width 0.25s ease;
+}
+
+.cn-nav-item:hover {
+  color: #05b4c8;
+}
+
+.cn-nav-item:hover::after {
+  width: 100%;
+}
+
+/* ── BUY URX CLIP-PATH BUTTON ── */
+.cn-buy-btn {
+  position: relative;
+  padding: 10px 26px;
+  display: inline-block;
+  font-family: "Science Gothic", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 120%;
+  cursor: pointer;
+  text-decoration: none;
+  z-index: 1;
+  color: #fff;
+  background: transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  clip-path: polygon(
+    45% 12%, 75% 12%, 75% 0, 100% 0,
+    100% 50%, 86% 100%, 0 100%, 0 55%,
+    12% 0, 40% 0
+  );
+  transition: transform 0.25s, filter 0.25s;
+}
+
+.cn-buy-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(124.93deg, #fff 12.67%, #fff 87.18%);
+  z-index: -2;
+  clip-path: inherit;
+  -webkit-clip-path: inherit;
+}
+
+.cn-buy-btn::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: linear-gradient(90deg, #000 0%, #373737 100%);
+  z-index: -1;
+  clip-path: inherit;
+  -webkit-clip-path: inherit;
+  pointer-events: none;
+}
+
+.contact-page.light .cn-buy-btn {
+  color: #000;
+}
+
+.contact-page.light .cn-buy-btn::before {
+  background: linear-gradient(124.93deg, #000 12.67%, #000 87.18%);
+}
+
+.contact-page.light .cn-buy-btn::after {
+  background: linear-gradient(90deg, #b3dce5 0%, #b3dce5 100%);
+}
+
+.cn-buy-btn span {
+  background: linear-gradient(124deg, #05b4c8, #00376b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cn-buy-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 6px 14px rgba(5, 180, 200, 0.4));
+}
+
+.cn-buy-btn:hover::after {
+  background: linear-gradient(90deg, #05b4c8 0%, #00376b 100%);
+}
+
+.cn-buy-btn:hover span {
+  background: linear-gradient(124deg, #fff, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hamburger — hidden on desktop */
+.cn-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+.contact-page.light .cn-hamburger {
+  color: #000;
+}
+
+/* Mobile dropdown */
+.cn-mobile-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 10px 5% 16px;
+  background: rgba(0, 0, 0, 0.96);
+  border-top: 1px solid rgba(5, 180, 200, 0.15);
+}
+
+.contact-page.light .cn-mobile-menu {
+  background: rgba(240, 248, 255, 0.98);
+}
+
+.cn-mobile-item {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 12px 0;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+
+.contact-page.light .cn-mobile-item {
+  color: rgba(0, 0, 0, 0.8);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+.cn-mobile-item:hover {
+  color: #05b4c8;
+}
+
+.cn-mobile-buy {
+  margin-top: 14px;
+  align-self: flex-start;
+}
+
+/* =============================================
+   HERO BANNER
+============================================= */
+.contact-hero {
+  position: relative;
+  padding: 90px 6% 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.contact-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(5, 180, 200, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-hero-tag {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  background: linear-gradient(124.93deg, #05b4c8 12.67%, #00376b 87.18%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.contact-hero-title {
+  font-family: Borned, sans-serif;
+  font-size: clamp(38px, 7vw, 78px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #fff;
+  margin: 0 0 16px;
+  letter-spacing: 3px;
+}
+
+.contact-page.light .contact-hero-title {
+  color: #000;
+}
+
+.contact-hero-title span {
+  background: linear-gradient(124.93deg, #05b4c8 12.67%, #00376b 87.18%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-hero-sub {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 17px;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.contact-page.light .contact-hero-sub {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* =============================================
+   MAIN SECTION
+============================================= */
+.contact-main {
+  display: flex;
+  gap: 48px;
+  padding: 0 6% 80px;
+  align-items: flex-start;
+  flex: 1;
+}
+
+/* ── LEFT INFO ── */
+.contact-info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.contact-info-title {
+  font-family: Borned, sans-serif;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 400;
+  color: #fff;
+  margin: 0 0 14px;
+  letter-spacing: 2px;
+}
+
+.contact-page.light .contact-info-title {
+  color: #000;
+}
+
+.contact-info-desc {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 15px;
+  font-weight: 200;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 30px;
+}
+
+.contact-page.light .contact-info-desc {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(5, 180, 200, 0.22);
+  transition: border-color 0.3s;
+}
+
+.contact-page.light .contact-card {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(5, 180, 200, 0.3);
+}
+
+.contact-card:hover {
+  border-color: #05b4c8;
+}
+
+.contact-card-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.contact-card-label {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0 0 4px;
+}
+
+.contact-page.light .contact-card-label {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.contact-card-value {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-page.light .contact-card-value {
+  color: #000;
+}
+
+.contact-card-value:hover {
+  color: #05b4c8;
+}
+
+.contact-socials-label {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 12px;
+}
+
+.contact-page.light .contact-socials-label {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.contact-socials-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.contact-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(5, 180, 200, 0.22);
+  color: #fff;
+  font-size: 17px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.contact-page.light .contact-social-btn {
+  background: rgba(0, 0, 0, 0.05);
+  color: #000;
+}
+
+.contact-social-btn:hover {
+  background: linear-gradient(124.93deg, #05b4c8 12.67%, #00376b 87.18%);
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ── RIGHT FORM ── */
+.contact-form-wrap {
+  flex: 1.2;
+  min-width: 300px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(5, 180, 200, 0.18);
+  border-radius: 20px;
+  padding: 38px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-page.light .contact-form-wrap {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(5, 180, 200, 0.28);
+}
+
+.contact-form-wrap::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(5, 180, 200, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.form-group label {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.contact-page.light .form-group label {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.form-group input,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(5, 180, 200, 0.18);
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: #fff;
+  font-family: "Science Gothic", sans-serif;
+  font-size: 15px;
+  font-weight: 200;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+  resize: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.contact-page.light .form-group input,
+.contact-page.light .form-group textarea {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(5, 180, 200, 0.28);
+  color: #000;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.contact-page.light .form-group input::placeholder,
+.contact-page.light .form-group textarea::placeholder {
+  color: rgba(0, 0, 0, 0.28);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #05b4c8;
+  background: rgba(5, 180, 200, 0.05);
+}
+
+/* ── SUBMIT BUTTON ── */
+.contact-btn {
+  align-self: flex-start;
+  padding: 14px 34px;
+  font-family: "Science Gothic", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #05b4c8 0%, #00376b 100%);
+  border: 1px solid rgba(5, 180, 200, 0.25);
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  box-shadow: 0 18px 40px rgba(0, 55, 107, 0.15);
+}
+
+.contact-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(5, 180, 200, 0.18);
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.contact-btn span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.contact-btn:hover span {
+  transform: translateX(2px);
+}
+
+.contact-page.light .contact-btn {
+  background: linear-gradient(90deg, rgba(5, 180, 200, 0.95) 0%, rgba(0, 55, 107, 0.95) 100%);
+  color: #fff;
+}
+
+/* ── STATUS MESSAGE ── */
+.contact-status {
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-family: "Science Gothic", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-status.success {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #22c55e;
+}
+
+.contact-page.light .contact-status.success {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #16a34a;
+}
+
+.contact-status.error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.contact-page.light .contact-status.error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #dc2626;
+}
+
+/* SUCCESS */
+
+.contact-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.contact-success-icon {
+  font-size: 48px;
+  background: linear-gradient(124.93deg, #05b4c8 12.67%, #00376b 87.18%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-success h3 {
+  font-family: Borned, sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: #fff;
+  margin: 0;
+}
+
+.contact-page.light .contact-success h3 {
+  color: #000;
+}
+
+.contact-success p {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 15px;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.contact-page.light .contact-success p {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* =============================================
+   RESPONSIVE
+============================================= */
+
+/* Hide hamburger on desktop, show nav links */
+@media (min-width: 1055px) {
+  .cn-hamburger { display: none; }
+  .cn-mobile-menu { display: none !important; }
+}
+
+/* Tablet / Mobile */
+@media (max-width: 1055px) {
+  .cn-nav-links { display: none; }
+  .cn-buy-btn:not(.cn-mobile-buy) { display: none; }
+  .cn-hamburger { display: block; }
+
+  .cn-nav-inner {
+    padding: 12px 5%;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-main {
+    flex-direction: column;
+    padding: 0 4% 40px;
+  }
+
+  .contact-info,
+  .contact-form-wrap {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-hero {
+    padding: 80px 5% 44px;
+  }
+
+  .contact-form-wrap {
+    padding: 24px 18px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-btn {
+    width: 100%;
+    text-align: center;
+    align-self: stretch;
+  }
+}
+

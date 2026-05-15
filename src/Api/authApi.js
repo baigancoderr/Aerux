@@ -32,6 +32,10 @@ export const resetPassword = (data) =>
 export const updatePaymentType = (data) =>
   api.post("/auth/update-payment-type", data);
 
+// Send Contact Message
+export const sendContactMessage = (data) =>
+  api.post("/auth/contact", data);
+
 // Change Password (authenticated users)
 export const changePassword = (data) =>
   api.post("/auth/change-password", data);

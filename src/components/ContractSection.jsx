@@ -3,7 +3,7 @@ import "../css/ContractSection.css";
 import logo from "../assets/tokenomics/as.png";
 
 export default function ContractSection() {
-  const address = "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd";
+  const address = "0x0A0b7965BEDadef90Bf87461ffd7E63A86261c08";
 
   const copyAddress = () => {
     navigator.clipboard.writeText(address);

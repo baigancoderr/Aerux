@@ -40,6 +40,7 @@ import Dashboard from "./components/dashboard/Dashboard";
 import TermsAndConditions from "./components/TermsAndConditions";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import Disclaimer from "./components/Disclaimer";
+import ContactUs from "./components/ContactUs";
 
 import { getUserProfile } from "./Api/authApi";
 import { useEffect, useState } from "react";
@@ -125,6 +126,7 @@ function App() {
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/disclaimer" element={<Disclaimer />} />
+          <Route path="/contact" element={<ContactUs />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>
