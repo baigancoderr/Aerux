@@ -36,7 +36,7 @@ export default function Footer() {
           <a href="https://www.youtube.com/@AeruxURX">
             <img src={YTIcon} alt="youtube" />
           </a>
-          <a href="https://www.facebook.com/people/Aerux-Token/pfbid024K2UmVYCi8RS6Rt4HUVtrNGkz7bjA3LVaWuiUhkGESzvfFwFPznpHUAaYC4yicAhl/?sk=about">
+          <a href="https://www.facebook.com/people/Aerux/61585918590430/?rdid=xPAMb779qlreX2F4&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1HV5fzyBDx%2F">
             <img src={fbIcon} alt="facebook" />
           </a>
           </div>
