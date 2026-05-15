@@ -124,6 +124,7 @@ const Presale = () => {
 
   const menuRight = [
     { name: "ROADMAP", link: "/#roadmap" },
+    { name: "CONTACT", link: "/contact" },
     // { name: "PRESALE", link: "/presale" },
   ];
 

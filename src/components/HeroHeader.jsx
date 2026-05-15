@@ -66,6 +66,7 @@ const { t } = useTranslation("menu");
 
   const menuRight = [
   { key: "roadmap", link: "#roadmap" },
+  { key: "contact", link: "/contact" },
   //  { key: "SignIn", link: "/login" },
 ];
 
