@@ -61,7 +61,7 @@ export default function Footer() {
             <h4>IMPORTANT</h4>
             <a href="/#usecase">Usecase</a>
             <a href="/#roadmap">Roadmap</a>
-            <div id="google_translate_element"></div>
+            {/* <div id="google_translate_element"></div> */}
           </div>
 
           <div className="footer-col">
@@ -82,7 +82,7 @@ export default function Footer() {
 
       {/* COPYRIGHT SECTION */}
       <div className="footer-copyright">
-        @2025 website. All Rights Reserved.
+        @2026 website. All Rights Reserved.
       </div>
 
     </div>
